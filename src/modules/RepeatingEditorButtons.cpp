@@ -194,6 +194,7 @@ void REBEditButtonBar::loadFromItems(CCArray* objects, int rows, int columns, bo
     }
 }
 
+#ifndef GEODE_IS_IOS
 bool REBConfigureValuePopup::init(ConfigureValuePopupDelegate* delegate, float value, float minimum, float maximum, std::string title, std::string description, int type) {
     if (!ConfigureValuePopup::init(delegate, value, minimum, maximum, title, description, type)) return false;
 
@@ -205,6 +206,7 @@ bool REBConfigureValuePopup::init(ConfigureValuePopupDelegate* delegate, float v
 
     return true;
 }
+#endif
 
 bool REBCustomizeObjectLayer::init(GameObject* object, cocos2d::CCArray* objects) {
     if (!CustomizeObjectLayer::init(object, objects)) return false;
