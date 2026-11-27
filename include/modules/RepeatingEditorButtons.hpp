@@ -51,9 +51,11 @@ class $modify(REBLevelSettingsLayer, LevelSettingsLayer) {
     bool init(LevelSettingsObject* object, LevelEditorLayer* layer);
 };
 
+#ifndef GEODE_IS_IOS
 class $modify(REBConfigureValuePopup, ConfigureValuePopup) {
     bool init(ConfigureValuePopupDelegate* delegate, float value, float minimum, float maximum, std::string title, std::string description, int type);
 };
+#endif
 
 class $modify(REBSetupTriggerPopup, SetupTriggerPopup) {
     bool init(EffectGameObject* trigger, cocos2d::CCArray* triggers, float width, float height, int background, float p5);
