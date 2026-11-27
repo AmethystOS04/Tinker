@@ -97,15 +97,7 @@ int ImprovedControls::getPrecisionFromString(geode::ZStringView str) {
 }
 
 std::string toShortestExactString(float value) {
-    std::array<char, 64> buffer;
-
-    auto [end, ec] = std::to_chars(
-        buffer.data(),
-        buffer.data() + buffer.size(),
-        value
-    );
-
-    return ec == std::errc{} ? std::string(buffer.data(), end) : "";
+    return fmt::format("{}", value);
 }
 
 int ImprovedControls::getPrecisionFromFloat(float value) {
@@ -825,6 +817,7 @@ CCPoint ICGJScaleControl::getPivotLocation() {
     return position;
 }
 
+#ifndef GEODE_IS_IOS
 void ICGJScaleControl::onApplyScale(cocos2d::CCObject* sender) {
     auto fields = m_fields.self();
 
@@ -863,6 +856,7 @@ void ICGJScaleControl::onApplyScale(cocos2d::CCObject* sender) {
 
     updatePrecision();
 }
+#endif
 
 void ICGJScaleControl::loadValues(GameObject* obj, CCArray* objs, std::unordered_map<int, GameObjectEditorState>& states) {
     GJScaleControl::loadValues(obj, objs, states);
