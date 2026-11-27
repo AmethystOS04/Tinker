@@ -7,7 +7,6 @@ using namespace geode::prelude;
 bool TransformFix::onToggled(bool state) {
     return true;
 }
-#endif
 
 void TFGJTransformControl::updateButtons(bool transform, bool skew) {
     auto editor = LevelEditorLayer::get();
@@ -32,3 +31,4 @@ void TFGJTransformControl::scaleButtons(float scale) {
     m_warpLockButton->setContentSize(spr->getScaledContentSize());
     spr->setPosition(m_warpLockButton->getContentSize()/2);
 }
+#endif
