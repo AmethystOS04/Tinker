@@ -10,6 +10,8 @@ class $module(TransformFix) {
 class $modify(TFGJTransformControl, GJTransformControl) {
     $registerHooks(TransformFix);
 
+#ifndef GEODE_IS_IOS
     void scaleButtons(float scale);
+#endif
     void updateButtons(bool transform, bool skew);
 };
