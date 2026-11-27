@@ -837,6 +837,7 @@ void AGCEditorUI::moveObject(GameObject* object, cocos2d::CCPoint offset) {
     fields->m_regularLimited = false;
 }
 
+#ifndef GEODE_IS_IOS
 cocos2d::CCPoint AGCEditorUI::moveForCommand(EditCommand command) {
     auto control = AdvancedGridControls::get();
 
@@ -871,6 +872,7 @@ cocos2d::CCPoint AGCEditorUI::moveForCommand(EditCommand command) {
     float mult = getGridMultiplier();
     return CCPoint{control->m_gridX * mult * ret.x, control->m_gridY * mult * ret.y};
 }
+#endif
 
 float AGCEditorUI::getGridMultiplier() {
     float mult = 1.f;
@@ -913,6 +915,7 @@ void AGCEditorUI::updateGridNodeSize() {
     control->updateWindow();
 }
 
+#ifndef GEODE_IS_IOS
 cocos2d::CCPoint AGCGJTransformControl::snapToGrid(cocos2d::CCPoint position, bool anchor) {
     auto space = anchor ? static_cast<CCNode*>(this) : m_mainNodeParent;
     auto ui = m_delegate->getUI();
@@ -971,3 +974,4 @@ cocos2d::CCPoint AGCGJTransformControl::snapToGrid(cocos2d::CCPoint position, bo
     if (anchor) m_unk27c = CCPoint{lastX, lastY};
     return space->convertToNodeSpace(objectLayer->convertToWorldSpace({snapX, snapY}));
 }
+#endif
