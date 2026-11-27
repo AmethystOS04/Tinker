@@ -1,5 +1,5 @@
 {
-	"geode": "6.0.0-beta.3",
+	"geode": "6.0.0",
 	"gd": {
 		"win": "2.2091",
 		"android": "2.2091",
@@ -8,8 +8,8 @@
 	},
 	"id": "alphalaneous.tinker",
 	"name": "Tinker",
-	"version": "v1.2.0-beta.10",
-	"developer": "Alphalaneous",
+	"version": "v1.2.0-beta11",
+	"developer": "AmethystOS04",
 	"description": "Editor Revamped",
 	"dependencies": {
 		"geode.node-ids": "v1.24.0-beta.1",
