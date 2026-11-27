@@ -112,7 +112,9 @@ class $modify(AGCEditorUI, EditorUI) {
 
     void toggleWindow(int windowID);
     bool handleAction(int action, bool down, double timestamp);
+#ifndef GEODE_IS_IOS
     cocos2d::CCPoint moveForCommand(EditCommand command);
+#endif
 
     GameObject* onCreateObject(int id);
 
@@ -123,8 +125,10 @@ class $modify(AGCEditorUI, EditorUI) {
     void updateGridNodeSize();
 };
 
+#ifndef GEODE_IS_IOS
 class $modify(AGCGJTransformControl, GJTransformControl) {
     $registerHooks(AdvancedGridControls)
 
     cocos2d::CCPoint snapToGrid(cocos2d::CCPoint position, bool anchor);
 };
+#endif
