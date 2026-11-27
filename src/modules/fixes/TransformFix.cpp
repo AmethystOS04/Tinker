@@ -7,6 +7,7 @@ using namespace geode::prelude;
 bool TransformFix::onToggled(bool state) {
     return true;
 }
+#endif
 
 void TFGJTransformControl::updateButtons(bool transform, bool skew) {
     auto editor = LevelEditorLayer::get();
@@ -19,6 +20,7 @@ void TFGJTransformControl::updateButtons(bool transform, bool skew) {
     editor->m_shaderLayer->m_state.m_usesShaders = shaders;
 }
 
+#ifndef GEODE_IS_IOS
 void TFGJTransformControl::scaleButtons(float scale) {
     GJTransformControl::scaleButtons(scale);
     if (tinker::utils::mod::getMod<"razoom.improved_transform_controls">()) return;
